@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   automerge:
-    uses: lukislp/lktec-bot/.github/workflows/automerge.yml@c2755ad6fd447fbc85f6706b3a05bb6a4d9b5b27 # v0.15.2
+    uses: lukislp/lktec-bot/.github/workflows/automerge.yml@c94a0136f04645f08634d3ad53d9970427bb6f1e # v0.15.3
     secrets:
       app-id: ${{ secrets.LKTEC_BOT_APP_ID }}
       private-key: ${{ secrets.LKTEC_BOT_PRIVATE_KEY }}
