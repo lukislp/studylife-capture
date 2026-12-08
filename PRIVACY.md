@@ -47,7 +47,7 @@ is enriched unless you explicitly captured it.
 **The extension itself never sends data to the developer, to Google, or to any third party.**
 There is no analytics SDK, no crash reporter, no telemetry, and no remote server operated by this
 project. The full source is available at
-[github.com/lukislp/studylife-capture](https://github.com/lukislp/studylife-capture) — every
+[github.com/lukislp/studyatrium-capture](https://github.com/lukislp/studyatrium-capture) — every
 network call the extension makes is visible in [`src/api.ts`](src/api.ts) and
 [`src/background.ts`](src/background.ts).
 
@@ -78,4 +78,4 @@ commit history like any other change.
 
 For questions about your data (access, deletion, AI processing), contact the operator of your
 instance. For questions about the extension itself, open an issue at
-[github.com/lukislp/studylife-capture/issues](https://github.com/lukislp/studylife-capture/issues).
+[github.com/lukislp/studyatrium-capture/issues](https://github.com/lukislp/studyatrium-capture/issues).

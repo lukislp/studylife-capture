@@ -2,7 +2,7 @@ name: OpenSSF Scorecard
 
 # Weekly supply-chain posture check (branch protection, pinned dependencies, token permissions,
 # vulnerabilities, ...). Results land in the Security tab as code-scanning alerts and on
-# https://securityscorecards.dev/viewer/?uri=github.com/lukislp/studylife-capture. Read-only, non-blocking.
+# https://securityscorecards.dev/viewer/?uri=github.com/lukislp/studyatrium-capture. Read-only, non-blocking.
 on:
   branch_protection_rule:
   schedule:

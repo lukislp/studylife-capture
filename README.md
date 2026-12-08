@@ -2,9 +2,9 @@
 
 (formerly StudyLife)
 
-[![CI](https://github.com/lukislp/studylife-capture/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studylife-capture/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lukislp/studylife-capture/badge)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studylife-capture) [![CodeQL](https://github.com/lukislp/studylife-capture/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studylife-capture/security/code-scanning)
-[![Release](https://img.shields.io/github/v/release/lukislp/studylife-capture)](https://github.com/lukislp/studylife-capture/releases)
-[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studylife-capture)](LICENSE)
+[![CI](https://github.com/lukislp/studyatrium-capture/actions/workflows/ci.yml/badge.svg)](https://github.com/lukislp/studyatrium-capture/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/lukislp/studyatrium-capture/badge)](https://scorecard.dev/viewer/?uri=github.com/lukislp/studyatrium-capture) [![CodeQL](https://github.com/lukislp/studyatrium-capture/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/lukislp/studyatrium-capture/security/code-scanning)
+[![Release](https://img.shields.io/github/v/release/lukislp/studyatrium-capture)](https://github.com/lukislp/studyatrium-capture/releases)
+[![License: AGPL-3.0](https://img.shields.io/github/license/lukislp/studyatrium-capture)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285F4)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)](https://www.typescriptlang.org/)
 
@@ -70,7 +70,7 @@ course.
 To install an unpacked build instead (e.g. to try an unreleased change):
 
 1. Download the latest `studylife-capture-vX.Y.Z.zip` from the
-   [Releases page](https://github.com/lukislp/studylife-capture/releases) and unzip it somewhere
+   [Releases page](https://github.com/lukislp/studyatrium-capture/releases) and unzip it somewhere
    permanent (don't delete the folder afterward — Chrome loads the extension from there).
 2. Go to `chrome://extensions`, enable **Developer mode** (top right).
 3. Click **Load unpacked**, select the unzipped folder.
