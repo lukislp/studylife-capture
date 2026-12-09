@@ -9,13 +9,13 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6)](https://www.typescriptlang.org/)
 
 A Chrome extension (Manifest V3, TypeScript) for saving selected text or whole articles into
-[StudyAtrium](https://github.com/lukislp/studylife) as notes, with AI enrichment handled by
-[studylife-ai](https://github.com/lukislp/studylife-ai) — the same LLM/embeddings/Qdrant index
+[StudyAtrium](https://github.com/lukislp/studyatrium) as notes, with AI enrichment handled by
+[studyatrium-ai](https://github.com/lukislp/studyatrium-ai) — the same LLM/embeddings/Qdrant index
 StudyAtrium's chat and agent features already use. Self-hosted by design: every install points at
 your own StudyAtrium instance, there's no fixed backend to sign into.
 
 This is a learning project and portfolio piece, built as a companion to the main
-[StudyAtrium](https://github.com/lukislp/studylife) app. Design decisions and incidents
+[StudyAtrium](https://github.com/lukislp/studyatrium) app. Design decisions and incidents
 (a NetworkPolicy gap that silently blocked enrichment in production, and how it was found and
 fixed) are logged in the sibling repos' own `docs/decisions.md`.
 
@@ -25,7 +25,7 @@ fixed) are logged in the sibling repos' own `docs/decisions.md`.
 server URL and API key, and a dedicated `CaptureApiKey` slot on the StudyAtrium side authenticating
 directly against the existing `POST /api/notes` endpoint — no separate capture-specific endpoint
 needed. **S2** (AI enrichment): a background task on the StudyAtrium side forwards every capture to
-studylife-ai for course matching, tag suggestion, and a one-sentence summary, asynchronously after
+studyatrium-ai for course matching, tag suggestion, and a one-sentence summary, asynchronously after
 the save already succeeded — a slow or unreachable AI service never blocks or risks the capture
 itself. **S3** (richer capture): a second context-menu action extracts the whole article via
 [Mozilla Readability](https://github.com/mozilla/readability) (the same engine behind Firefox's
@@ -35,7 +35,7 @@ specific, actionable error messages for offline/invalid-key/unreachable-server c
 connection test right in the settings popup, a packaged `.zip` release build, and full CI/CD
 (lint, typecheck, build, releases cut by the lktec-bot release module with its rules in `.github/lktec-bot.yml`, GitHub Release with the `.zip` attached).
 
-Every milestone was verified against a real, running StudyAtrium + studylife-ai instance — not just
+Every milestone was verified against a real, running StudyAtrium + studyatrium-ai instance — not just
 unit tests — including a live production incident: the very first real capture assigned no course
 at all, traced through Kubernetes logs to a `NetworkPolicy` that had never anticipated the new
 background worker→AI traffic path, then to a second, independent finding that direct
@@ -102,7 +102,7 @@ flowchart LR
     Ext["studylife-capture\n(background service worker)"]
     API["StudyAtrium\nPOST /api/notes"]
     Worker["StudyAtrium background task\n(BackgroundTaskService.CaptureEnrichment)"]
-    AI["studylife-ai\nPOST /internal/enrich-capture"]
+    AI["studyatrium-ai\nPOST /internal/enrich-capture"]
     Qdrant[("Qdrant\nnotes / sessions / courses")]
 
     Page -- "selection, or Readability-extracted article" --> Ext
@@ -114,10 +114,10 @@ flowchart LR
     Worker -- "writes back" --> API
 ```
 
-The extension itself never talks to studylife-ai directly — only to your own StudyAtrium server,
+The extension itself never talks to studyatrium-ai directly — only to your own StudyAtrium server,
 using a `CaptureApiKey` scoped to `POST /api/notes` alone (the same unified `X-Api-Key` gate
 StudyAtrium's other integrations use). Enrichment happens afterward, server-side, authenticated
-with a separate shared secret between StudyAtrium and studylife-ai the extension never sees.
+with a separate shared secret between StudyAtrium and studyatrium-ai the extension never sees.
 
 ## Security notes
 
@@ -185,7 +185,7 @@ page as a classic script, where an ES module `import` statement can't resolve).
       Google's own "up to a few weeks" estimate.
 
 Course-matching/tag/summary accuracy across a larger set of real captures is tracked in
-[studylife-ai](https://github.com/lukislp/studylife-ai)'s own roadmap — that's where the actual
+[studyatrium-ai](https://github.com/lukislp/studyatrium-ai)'s own roadmap — that's where the actual
 enrichment logic lives, not here.
 
 ## Tech stack
@@ -196,8 +196,8 @@ enrichment logic lives, not here.
 | Article extraction | [`@mozilla/readability`](https://github.com/mozilla/readability) |
 | Packaging | `archiver` (`npm run package` → Chrome-Web-Store-ready `.zip`) |
 | CI/CD | GitHub Actions (typecheck, `npm audit`, build, lktec-bot release module, GitHub Release with the packaged `.zip` attached) |
-| Backend | [StudyAtrium](https://github.com/lukislp/studylife) (`POST /api/notes`, `X-Api-Key`) |
-| AI enrichment | [studylife-ai](https://github.com/lukislp/studylife-ai) (`POST /internal/enrich-capture`) |
+| Backend | [StudyAtrium](https://github.com/lukislp/studyatrium) (`POST /api/notes`, `X-Api-Key`) |
+| AI enrichment | [studyatrium-ai](https://github.com/lukislp/studyatrium-ai) (`POST /internal/enrich-capture`) |
 
 ## Privacy
 
@@ -209,4 +209,4 @@ to its AI service and, if the operator set one up, an external language-model pr
 
 ## License
 
-[AGPL-3.0](LICENSE), matching the main [StudyAtrium](https://github.com/lukislp/studylife) repository.
+[AGPL-3.0](LICENSE), matching the main [StudyAtrium](https://github.com/lukislp/studyatrium) repository.

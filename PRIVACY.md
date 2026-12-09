@@ -5,7 +5,7 @@ _Last updated: 2026-11-19_
 **Controller:** the operator of your instance. **Publisher:** see the imprint at <https://lktec.org/impressum>.
 
 StudyAtrium Capture is a browser extension that saves text you select or a full article you're
-reading into your [StudyAtrium](https://github.com/lukislp/studylife) instance.
+reading into your [StudyAtrium](https://github.com/lukislp/studyatrium) instance.
 It is a companion tool for a self-hosted, open-source project — there is no StudyAtrium-operated
 backend, account system, or analytics service behind it.
 
@@ -30,7 +30,7 @@ does not run on pages you don't explicitly capture from, and does not collect an
 Captured content is sent, over HTTPS/HTTP as configured, to exactly one destination: the
 StudyAtrium server URL you entered in the extension's settings popup — an instance you (or whoever
 you trust) operate. From there, StudyAtrium's own backend may forward the note to
-[studylife-ai](https://github.com/lukislp/studylife-ai) for optional AI enrichment (course matching,
+[studyatrium-ai](https://github.com/lukislp/studyatrium-ai) for optional AI enrichment (course matching,
 tags, a summary). The AI service is run by whoever operates that StudyAtrium instance, and it may
 send the note text to an external language-model provider (for example OpenAI). Whether it does,
 and which provider it uses, is decided by the instance operator and is a property of the
@@ -39,7 +39,7 @@ need to know.
 
 What the AI enrichment does with a capture (the selection or full article, plus the title and
 source URL as stored on the note): the instance's background task sends the note content to the
-instance's studylife-ai service for course matching, tags, a one-sentence summary and related-notes
+instance's studyatrium-ai service for course matching, tags, a one-sentence summary and related-notes
 search (embeddings in the instance's own vector store). If the operator configured an external
 language-model provider, the note content is therefore also processed by that provider. Nothing
 is enriched unless you explicitly captured it.
