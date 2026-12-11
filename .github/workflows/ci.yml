@@ -128,7 +128,7 @@ jobs:
   get-version:
     needs: [build]
     if: github.event_name == 'push'
-    uses: lukislp/lktec-bot/.github/workflows/release.yml@9e56b918b98cff392388c3c2b1305e83b115ed05 # v0.15.5
+    uses: lukislp/lktec-bot/.github/workflows/release.yml@e9df1a5b6b7e9682ed94b3899f1f6571e2a42724 # v0.15.7
     with:
       dry-run: true
     secrets:
@@ -138,7 +138,7 @@ jobs:
   release:
     needs: [get-version]
     if: github.event_name == 'push' && needs.get-version.outputs.released == 'true'
-    uses: lukislp/lktec-bot/.github/workflows/release.yml@9e56b918b98cff392388c3c2b1305e83b115ed05 # v0.15.5
+    uses: lukislp/lktec-bot/.github/workflows/release.yml@e9df1a5b6b7e9682ed94b3899f1f6571e2a42724 # v0.15.7
     secrets:
       app-id: ${{ secrets.LKTEC_BOT_APP_ID }}
       private-key: ${{ secrets.LKTEC_BOT_PRIVATE_KEY }}
